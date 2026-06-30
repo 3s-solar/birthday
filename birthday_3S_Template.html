@@ -1,0 +1,421 @@
+<!--this file is copied from player2 repo and comment out CSS and JS includes--><!--properties from properties id and attribute data-properties are used in screen.js--><!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>piSignage Player</title><style id="customcss" type="text/css">
+
+/* ── Antarctica (exakt von 3s-solar.com) ─────────────── */
+@font-face {
+  font-family: 'Antarctica';
+  src: url('antarctica.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('ibm-plex-mono.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── 3S Solar Design Tokens (aus dem CSS der Website) ── */
+:root {
+  --color-red-500:        #ff0033;
+  --color-red-300:        #f1a0a0;
+  --color-aubergine-500:  #3b0431;
+  --color-aubergine-600:  #24091e;
+  --color-purple-300:     #d8b4fe;
+  --color-grey-000:       #ffffff;
+  --color-grey-400:       #a4b3c1;
+  --color-grey-500:       #8292a2;
+  --color-grey-950:       #1d2125;
+
+  --base-color-brand:               var(--color-red-500);
+  --base-color-inverted-background: var(--color-aubergine-500);
+  --base-color-inverted-foreground: var(--color-grey-000);
+  --base-color-inverted-foreground-faded: rgba(255,255,255,.55);
+
+  --font-antarctica:  'Antarctica', sans-serif;
+  --font-ibm-plex-mono: 'IBM Plex Mono', monospace;
+
+  --base-border-radius: .375rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+#full {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important;
+  width: 100vw !important; height: 100vh !important;
+}
+
+/* ── piSignage Base ──────────────────────────────────── */
+#full {
+  background-image: url("BG 3S.jpg");
+  background-size: cover;
+  background-position: center;
+}
+#main {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1280px; height: 720px;
+  overflow: hidden;
+  font-family: var(--font-antarctica);
+  color: var(--base-color-inverted-foreground);
+}
+
+/* ── Inverted overlay (= dunkle Website-Sections) ────── */
+.inv-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--base-color-inverted-background);
+  opacity: .93;
+}
+
+/* ── Header Bar (identisch zur Website-Navigation) ───── */
+.site-header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  border-bottom: none;
+  z-index: 10;
+  animation: fadeIn .6s ease both;
+}
+.site-logo svg {
+  width: 56px;
+  height: auto;
+  display: block;
+  margin-top: 30px;
+}
+.site-nav-label {
+  font-family: var(--font-ibm-plex-mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--base-color-inverted-foreground-faded);
+}
+
+/* ── Main Content ─────────────────────────────────────── */
+.main-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px 0 0 0;
+}
+
+.content-inner {
+  padding: 0 48px;
+  max-width: 900px;
+}
+
+/* h1 — exakt wie auf 3s-solar.com:
+   Antarctica 400, 110% line-height, -0.125rem letter-spacing */
+h1 {
+  font-family: var(--font-antarctica);
+  font-size: 92px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 110%;
+  letter-spacing: -.125rem;
+  color: var(--base-color-inverted-foreground);
+  margin-bottom: 0;
+  animation: slideUp .6s ease .2s both;
+}
+h1 .brand {
+  color: var(--color-grey-000);
+}
+
+/* Name des Mitarbeiters */
+.employee {
+  font-family: var(--font-antarctica);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 110%;
+  letter-spacing: -.05rem;
+  color: var(--color-grey-000);
+  margin-top: 24px;
+  animation: slideUp .6s ease .3s both;
+}
+
+/* ── Section Label — exakt wie .content-product-hero>.benefits>.title auf 3s-solar.com ── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-grey-800);
+  padding: 10px 20px 10px 0;
+  margin-bottom: 24px;
+  animation: slideUp .6s ease .1s both;
+}
+/* Quadrat: width/height/.87538rem, border-radius:.125rem — aus dem Website-CSS */
+.section-label::before {
+  display: inline-block;
+  content: "";
+  width: .87538rem;
+  height: .87531rem;
+  aspect-ratio: 1 / 1;
+  border-radius: .125rem;
+  background: var(--color-red-500);
+  margin-right: .94rem;
+  flex-shrink: 0;
+}
+.section-label span {
+  font-family: var(--font-ibm-plex-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--color-red-500);
+  line-height: 1;
+}
+
+/* ── Decoration Lines ────────────────────────────────── */
+.deco-lines {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 1280px;
+  height: 115px;
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+}
+.deco-lines path {
+  transform-box: fill-box;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* ── 20s-Zyklus: Einfahren → Oszillieren → Ausfahren → repeat ──────
+   Einfahren:  0%  – 3.75%  (0 – 0.75s)
+   Oszillation: 3.75% – 96.25% (~18.5s, 5 volle Zyklen à 3.5s)
+   Ausfahren:  96.25% – 100% (0.75s)
+   Startet sofort neu (infinite)                                      */
+
+.tl { animation: cycleL 20s cubic-bezier(0.45,0,0.55,1) infinite; }
+.ml { animation: cycleL 20s cubic-bezier(0.45,0,0.55,1) infinite; animation-delay: 0.08s; }
+.tr { animation: cycleR 20s cubic-bezier(0.45,0,0.55,1) infinite; }
+.mr { animation: cycleR 20s cubic-bezier(0.45,0,0.55,1) infinite; animation-delay: 0.08s; }
+
+/* Gestaffelter Start pro Zeile — erzeugt Wellen-Einfahren */
+.d0 { animation-delay:  0.00s; } .d1 { animation-delay:  0.12s; }
+.d2 { animation-delay:  0.24s; } .d3 { animation-delay:  0.36s; }
+.d4 { animation-delay:  0.48s; } .d5 { animation-delay:  0.60s; }
+.d6 { animation-delay:  0.72s; } .d7 { animation-delay:  0.84s; }
+.d8 { animation-delay:  0.96s; } .d9 { animation-delay:  1.08s; }
+.ml.d0 { animation-delay:  0.08s; } .ml.d1 { animation-delay:  0.20s; }
+.ml.d2 { animation-delay:  0.32s; } .ml.d3 { animation-delay:  0.44s; }
+.ml.d4 { animation-delay:  0.56s; } .ml.d5 { animation-delay:  0.68s; }
+.ml.d6 { animation-delay:  0.80s; } .ml.d7 { animation-delay:  0.92s; }
+.ml.d8 { animation-delay:  1.04s; } .ml.d9 { animation-delay:  1.16s; }
+.mr.d0 { animation-delay:  0.68s; } .mr.d1 { animation-delay:  0.80s; }
+.mr.d2 { animation-delay:  0.92s; } .mr.d3 { animation-delay:  1.04s; }
+.mr.d4 { animation-delay:  1.16s; } .mr.d5 { animation-delay:  0.60s; }
+.mr.d6 { animation-delay:  0.72s; } .mr.d7 { animation-delay:  0.84s; }
+.mr.d8 { animation-delay:  0.96s; } .mr.d9 { animation-delay:  1.08s; }
+
+/* Kontinuierliche Pendelbewegung: off-screen → eingefahren → off-screen → repeat */
+@keyframes cycleL {
+  0%, 100% { transform: translateX(-400px); }
+  50%      { transform: translateX(0px); }
+}
+@keyframes cycleR {
+  0%, 100% { transform: translateX(400px); }
+  50%      { transform: translateX(0px); }
+}
+
+/* ── Animations ──────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Ticker-Leiste verstecken — Text wird als Name verwendet */
+#marquee, .ticker {
+  position: fixed !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ── Konfetti (dezent, 3S-Farben) ───────────────────── */
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.dot {
+  position: absolute; top: -8px;
+  border-radius: 1px;
+  animation: fall linear infinite;
+  opacity: 0;
+}
+.dot:nth-child(odd)  { background: var(--color-red-500); }
+.dot:nth-child(even) { background: rgba(255,255,255,.5); }
+.dot:nth-child(1)  { width:10px; height:10px; left:6%;  animation-duration:7s;   animation-delay:0s;   }
+.dot:nth-child(2)  { width:7px;  height:7px;  left:13%; animation-duration:9s;   animation-delay:1.4s; }
+.dot:nth-child(3)  { width:12px; height:12px; left:20%; animation-duration:5.5s; animation-delay:2.2s; }
+.dot:nth-child(4)  { width:8px;  height:8px;  left:28%; animation-duration:8s;   animation-delay:0.6s; }
+.dot:nth-child(5)  { width:10px; height:10px; left:36%; animation-duration:6.5s; animation-delay:1.9s; }
+.dot:nth-child(6)  { width:7px;  height:7px;  left:44%; animation-duration:7.5s; animation-delay:3.1s; }
+.dot:nth-child(7)  { width:12px; height:12px; left:52%; animation-duration:5s;   animation-delay:0.3s; }
+.dot:nth-child(8)  { width:8px;  height:8px;  left:60%; animation-duration:8.5s; animation-delay:2.6s; }
+.dot:nth-child(9)  { width:10px; height:10px; left:68%; animation-duration:6s;   animation-delay:1.1s; }
+.dot:nth-child(10) { width:7px;  height:7px;  left:76%; animation-duration:7s;   animation-delay:3.8s; }
+.dot:nth-child(11) { width:12px; height:12px; left:84%; animation-duration:5.5s; animation-delay:0.8s; }
+.dot:nth-child(12) { width:8px;  height:8px;  left:92%; animation-duration:9s;   animation-delay:2.8s; }
+@keyframes fall {
+  0%   { opacity: 0;   transform: translateY(0)    rotate(0deg);   }
+  6%   { opacity: .8; }
+  94%  { opacity: .5; }
+  100% { opacity: 0;   transform: translateY(740px) rotate(400deg); }
+}
+
+</style></head><body><div class="zone height-100 width-100 relative" id="full"><div id="main" class="zone">
+
+  <!-- Aubergine-Overlay (identisch zu den dunklen Sections auf 3s-solar.com) -->
+  <div class="inv-overlay"></div>
+
+  <!-- Konfetti -->
+  <div class="confetti">
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <!-- Header (wie Website-Navigation) -->
+  <header class="site-header">
+    <!-- 3S Solar Logo — exakter SVG-Pfad von 3s-solar.com -->
+    <div class="site-logo">
+      <svg width="74" height="50" viewBox="0 0 74 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M47.9167 25.879V7.68882C47.9167 7.3435 48.1972 7.06367 48.5427 7.06367H64.2371C64.5829 7.06367 64.8634 7.3435 64.8634 7.68882V15.555H73.5718C73.8576 5.77941 67.6402 7.09776e-06 56.0637 7.09776e-06C45.7016 7.09776e-06 39.1989 4.78032 39.1989 13.1288C39.1989 18.9407 42.0088 23.2569 47.9167 25.879Z" fill="#FF0033"/>
+        <path d="M64.8634 24.1209V42.3112C64.8634 42.6565 64.5829 42.9363 64.2373 42.9363H48.543C48.1972 42.9363 47.9167 42.6565 47.9167 42.3112V34.445H39.2083C38.9224 44.2206 45.1399 50 56.7164 50C67.0785 50 73.5812 45.2197 73.5812 36.8712C73.5812 31.0592 70.7713 26.7431 64.8634 24.1209Z" fill="#FF0033"/>
+        <path d="M34.3824 13.1288C34.3824 4.78034 27.8794 0 17.5173 0C5.94084 0 -0.276631 5.7794 0.00945041 15.555H8.71786V7.68883C8.71786 7.34352 8.99812 7.06369 9.34388 7.06369H25.0383C25.384 7.06369 25.6641 7.34352 25.6641 7.68883V21.0069C25.6641 21.352 25.384 21.6318 25.0383 21.6318L17.4717 21.6565V28.3435L25.0383 28.3682C25.384 28.3682 25.6641 28.648 25.6641 28.9931V42.3111C25.6641 42.6565 25.384 42.9363 25.0383 42.9363H9.34388C8.99812 42.9363 8.71786 42.6565 8.71786 42.3111V34.445H0.00945041C-0.276631 44.2206 5.94084 50 17.5173 50C27.8794 50 34.3823 45.2197 34.3823 36.8712C34.3823 31.8051 32.0954 28.0237 28.6653 26.3109V23.6891C32.0954 21.9763 34.3824 18.1949 34.3824 13.1288Z" fill="#FF0033"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Hauptinhalt -->
+  <div class="main-content">
+    <div class="content-inner">
+      <div class="section-label"><span>Alles Gute zum Geburtstag</span></div>
+      <!-- h1 exakt wie auf 3s-solar.com: Antarctica 400, 110% lh, -0.125rem tracking -->
+      <h1>Herzlichen<br><span class="brand">Glückwunsch!</span></h1>
+
+      <div class="employee" id="employee-name"></div>
+    </div>
+  </div>
+
+
+  <!-- Decoration Lines — exakte Pfade von 3s-solar.com, VL-Version -->
+  <svg class="deco-lines" viewBox="0 0 1040 181" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs><clipPath id="dlclip"><rect width="1040" height="181"/></clipPath></defs>
+    <g clip-path="url(#dlclip)">
+      <!-- Dünne Vollbreiten-Linien — keine Animation (wie auf Website) -->
+      <path d="M0 0.43L1040 0.43"      stroke="#FF0033" stroke-width="0.86"/>
+      <path d="M0 14.95L1040 14.94"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 29.46L1040 29.46"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 44.22L1040 44.28"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 44.22L1040 44.28"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 102.48L1040 102.53"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 102.43L1040 102.48"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 117.09L0 117.04"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 131.66L0 131.61"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 146.22L0 146.17"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 160.78L0 160.73"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 175.35L0 175.30"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 87.91L1040 87.96"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 87.86L1040 87.91"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 73.35L1040 73.40"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 73.30L1040 73.35"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 58.79L1040 58.84"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 58.74L1040 58.79"    stroke="#FF0033" stroke-width="0.85"/>
+
+      <!-- Dicke/mittlere Segmente — Links einfahren, dann oszillieren -->
+      <!-- Y≈44 -->
+      <path class="tl d0" d="M0 44.27H262.5"        stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d0" d="M262.5 44.27L379 44.22" stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d0" d="M0 44.27H262.5"        stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d0" d="M262.5 44.27L379 44.22" stroke="#FF0033" stroke-width="3.02"/>
+      <!-- Y≈58 -->
+      <path class="tl d1" d="M0 58.84H262.5"         stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d1" d="M262.5 58.84L379 58.79"  stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d1" d="M0 58.84H262.5"         stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d1" d="M262.5 58.84L379 58.79"  stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d1" d="M0 58.79H262.5"         stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d1" d="M262.5 58.79L379 58.74"  stroke="#FF0033" stroke-width="3.02"/>
+      <!-- Y≈73 -->
+      <path class="tl d2" d="M0 73.40H262.5"          stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d2" d="M262.5 73.40L379 73.35"   stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d2" d="M0 73.40H262.5"          stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d2" d="M262.5 73.40L379 73.35"   stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d2" d="M0 73.35H262.5"          stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d2" d="M262.5 73.35L379 73.30"   stroke="#FF0033" stroke-width="3.02"/>
+      <!-- Y≈87 -->
+      <path class="tl d3" d="M0 87.96H262.5"           stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d3" d="M262.5 87.96L524.6 87.91"  stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d3" d="M0 87.96H262.5"           stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d3" d="M262.5 87.96L524.6 87.91"  stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d3" d="M0 87.91H262.5"           stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d3" d="M262.5 87.91L524.6 87.86"  stroke="#FF0033" stroke-width="3.02"/>
+      <!-- Y≈102 -->
+      <path class="tl d4" d="M0 102.53H262.5"            stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d4" d="M262.5 102.53L524.6 102.48"  stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d4" d="M0 102.48H262.5"            stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d4" d="M262.5 102.48L524.6 102.43"  stroke="#FF0033" stroke-width="3.02"/>
+
+      <!-- Dicke/mittlere Segmente — Rechts einfahren, dann oszillieren -->
+      <!-- Y≈117 -->
+      <path class="tr d5" d="M1040 117.04H524.6"         stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d5" d="M524.6 117.04L204.3 117.09"  stroke="#FF0033" stroke-width="3.02"/>
+      <!-- Y≈131 -->
+      <path class="tr d6" d="M1040 131.61H524.6"          stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d6" d="M524.6 131.61L204.3 131.66"   stroke="#FF0033" stroke-width="3.02"/>
+      <!-- Y≈146 -->
+      <path class="tr d7" d="M1040 146.17H524.6"          stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d7" d="M524.6 146.17L204.3 146.22"   stroke="#FF0033" stroke-width="3.02"/>
+      <!-- Y≈160 -->
+      <path class="tr d8" d="M1040 160.73H524.6"          stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d8" d="M524.6 160.73L204.3 160.78"   stroke="#FF0033" stroke-width="3.02"/>
+      <!-- Y≈175 -->
+      <path class="tr d9" d="M1040 175.30H524.6"          stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d9" d="M524.6 175.30L204.3 175.35"   stroke="#FF0033" stroke-width="3.02"/>
+    </g>
+  </svg>
+
+</div></div>
+
+<script>
+// ── Name aus URL-Parameter (?name=Lisa+Meier) ──────────
+var params = new URLSearchParams(window.location.search);
+document.getElementById('employee-name').textContent =
+  params.get('name') || 'Max Mustermann';
+
+// ── Fullscreen scaling ──────────────────────────────────
+function scaleMain() {
+  var el = document.getElementById('main');
+  if (!el) return;
+  var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  el.style.transformOrigin = 'top left';
+  el.style.transform = 'scale(' + s + ')';
+  el.style.left = ((window.innerWidth  - 1280 * s) / 2) + 'px';
+  el.style.top  = ((window.innerHeight - 720  * s) / 2) + 'px';
+}
+scaleMain();
+window.addEventListener('resize', scaleMain);
+</script>
+
+<div class="ticker" id="marquee"><span id="tickertext"></span></div><div id="properties" style="display:none;" data-properties="{&quot;resolution&quot;:&quot;720&quot;,&quot;width&quot;:&quot;1280&quot;,&quot;height&quot;:&quot;720&quot;,&quot;bgImage&quot;:&quot;BG 3S.jpg&quot;,&quot;main&quot;:{&quot;enable&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1280,&quot;h&quot;:720},&quot;side&quot;:{&quot;enable&quot;:false,&quot;x&quot;:0,&quot;y&quot;:150,&quot;w&quot;:640,&quot;h&quot;:510,&quot;aliasName&quot;:&quot;side&quot;},&quot;bottom&quot;:{&quot;enable&quot;:false,&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1280,&quot;h&quot;:150,&quot;aliasName&quot;:&quot;bottom&quot;},&quot;zone4&quot;:{&quot;enable&quot;:false,&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1280,&quot;h&quot;:720,&quot;aliasName&quot;:&quot;zone4&quot;},&quot;zone5&quot;:{&quot;enable&quot;:false,&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1280,&quot;h&quot;:720,&quot;aliasName&quot;:&quot;zone5&quot;},&quot;zone6&quot;:{&quot;enable&quot;:false,&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:1280,&quot;h&quot;:720,&quot;aliasName&quot;:&quot;zone6&quot;},&quot;marquee&quot;:{&quot;enable&quot;:false,&quot;x&quot;:0,&quot;y&quot;:660,&quot;w&quot;:1280,&quot;h&quot;:60}}">&nbsp;</div><div id="clock"></div><div id="qr_code"></div><img id="logo"><div id="emessage"></div></body></html>
