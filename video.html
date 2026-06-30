@@ -1,0 +1,148 @@
+<!--piSignage Custom Layout — Video Template 1280×720--><!DOCTYPE html><html><head><meta charset="UTF-8"><title>3S Solar – Video</title><style id="customcss">
+
+@font-face { font-family:'Antarctica'; src:url('https://3s-solar.github.io/birthday/antarctica.woff2') format('woff2'); font-weight:400; font-display:swap; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:100%; height:100%; overflow:hidden; background:#000; }
+
+/* ── Einziger Scale-Container ─────────────────────── */
+#full { position:fixed; top:0; left:0; width:100vw; height:100vh; }
+
+#canvas {
+  position: absolute;
+  width: 1280px;
+  height: 720px;
+  transform-origin: top left;
+  background: #3b0431; /* Aubergine als Basis */
+}
+
+/* ── Video-Zone (piSignage spielt hier) ───────────── */
+#main {
+  position: absolute;
+  top:  72px;   /* unter dem Header */
+  left: 0;
+  width:  1248px;  /* 1280 − 32px rechts */
+  height: 615px;   /* Video unter Deko-Linien durch */
+  border-radius: 0 20px 20px 20px; /* links flush, rest rund */
+  overflow: hidden;
+  background: #29363e; /* Vorschau-Fallback (kein Video) */
+  z-index: 1;
+}
+
+/* ── Header ───────────────────────────────────────── */
+.site-header {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1280px; height: 72px;
+  background: #3b0431;
+  display: flex;
+  align-items: center;
+  padding: 0 48px;
+  z-index: 10;
+}
+.site-logo svg { width: 56px; height: auto; display: block; }
+
+/* ── Decoration Lines ─────────────────────────────── */
+.deco-lines {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 1280px; height: 115px;
+  overflow: hidden;
+  z-index: 5;
+}
+.deco-lines path { transform-box:fill-box; transform-origin:left center; will-change:transform; }
+
+.tl{animation:cycleL 20s cubic-bezier(.45,0,.55,1) infinite backwards}
+.ml{animation:cycleL 20s cubic-bezier(.45,0,.55,1) infinite backwards;animation-delay:.08s}
+.tr{animation:cycleR 20s cubic-bezier(.45,0,.55,1) infinite backwards}
+.mr{animation:cycleR 20s cubic-bezier(.45,0,.55,1) infinite backwards;animation-delay:.08s}
+
+.d0{animation-delay:.00s}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}
+.d5{animation-delay:.60s}.d6{animation-delay:.72s}.d7{animation-delay:.84s}.d8{animation-delay:.96s}.d9{animation-delay:1.08s}
+.ml.d0{animation-delay:.08s}.ml.d1{animation-delay:.20s}.ml.d2{animation-delay:.32s}.ml.d3{animation-delay:.44s}.ml.d4{animation-delay:.56s}
+.ml.d5{animation-delay:.68s}.ml.d6{animation-delay:.80s}.ml.d7{animation-delay:.92s}.ml.d8{animation-delay:1.04s}.ml.d9{animation-delay:1.16s}
+.mr.d0{animation-delay:.68s}.mr.d1{animation-delay:.80s}.mr.d2{animation-delay:.92s}.mr.d3{animation-delay:1.04s}.mr.d4{animation-delay:1.16s}
+.mr.d5{animation-delay:.60s}.mr.d6{animation-delay:.72s}.mr.d7{animation-delay:.84s}.mr.d8{animation-delay:.96s}.mr.d9{animation-delay:1.08s}
+
+@keyframes cycleL{0%,100%{transform:translateX(-400px)}50%{transform:translateX(0)}}
+@keyframes cycleR{0%,100%{transform:translateX( 400px)}50%{transform:translateX(0)}}
+
+#marquee,.ticker{position:fixed!important;top:-9999px!important;visibility:hidden!important}
+
+</style></head><body>
+<div class="zone height-100 width-100 relative" id="full">
+<div id="canvas">
+
+  <!-- Video-Zone — piSignage rendert das Video hier -->
+  <div id="main" class="zone"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-logo">
+      <svg width="74" height="50" viewBox="0 0 74 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M47.9167 25.879V7.68882C47.9167 7.3435 48.1972 7.06367 48.5427 7.06367H64.2371C64.5829 7.06367 64.8634 7.3435 64.8634 7.68882V15.555H73.5718C73.8576 5.77941 67.6402 7.09776e-06 56.0637 7.09776e-06C45.7016 7.09776e-06 39.1989 4.78032 39.1989 13.1288C39.1989 18.9407 42.0088 23.2569 47.9167 25.879Z" fill="#FF0033"/>
+        <path d="M64.8634 24.1209V42.3112C64.8634 42.6565 64.5829 42.9363 64.2373 42.9363H48.543C48.1972 42.9363 47.9167 42.6565 47.9167 42.3112V34.445H39.2083C38.9224 44.2206 45.1399 50 56.7164 50C67.0785 50 73.5812 45.2197 73.5812 36.8712C73.5812 31.0592 70.7713 26.7431 64.8634 24.1209Z" fill="#FF0033"/>
+        <path d="M34.3824 13.1288C34.3824 4.78034 27.8794 0 17.5173 0C5.94084 0 -0.276631 5.7794 0.00945041 15.555H8.71786V7.68883C8.71786 7.34352 8.99812 7.06369 9.34388 7.06369H25.0383C25.384 7.06369 25.6641 7.34352 25.6641 7.68883V21.0069C25.6641 21.352 25.384 21.6318 25.0383 21.6318L17.4717 21.6565V28.3435L25.0383 28.3682C25.384 28.3682 25.6641 28.648 25.6641 28.9931V42.3111C25.6641 42.6565 25.384 42.9363 25.0383 42.9363H9.34388C8.99812 42.9363 8.71786 42.6565 8.71786 42.3111V34.445H0.00945041C-0.276631 44.2206 5.94084 50 17.5173 50C27.8794 50 34.3823 45.2197 34.3823 36.8712C34.3823 31.8051 32.0954 28.0237 28.6653 26.3109V23.6891C32.0954 21.9763 34.3824 18.1949 34.3824 13.1288Z" fill="#FF0033"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Decoration Lines -->
+  <svg class="deco-lines" viewBox="0 0 1040 181" preserveAspectRatio="none" fill="none">
+    <defs><clipPath id="dlclip"><rect width="1040" height="181"/></clipPath></defs>
+    <g clip-path="url(#dlclip)">
+      <path d="M0 0.43L1040 0.43"      stroke="#FF0033" stroke-width="0.86"/>
+      <path d="M0 14.95L1040 14.94"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 29.46L1040 29.46"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 44.22L1040 44.28"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 102.48L1040 102.53"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 117.09L0 117.04"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 131.66L0 131.61"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 146.22L0 146.17"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 160.78L0 160.73"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M1040 175.35L0 175.30"  stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 87.91L1040 87.96"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 73.35L1040 73.40"    stroke="#FF0033" stroke-width="0.85"/>
+      <path d="M0 58.79L1040 58.84"    stroke="#FF0033" stroke-width="0.85"/>
+      <path class="tl d0" d="M0 44.27H262.5"             stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d0" d="M262.5 44.27L379 44.22"     stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d1" d="M0 58.84H262.5"             stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d1" d="M262.5 58.84L379 58.79"     stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d2" d="M0 73.40H262.5"             stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d2" d="M262.5 73.40L379 73.35"     stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d3" d="M0 87.96H262.5"             stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d3" d="M262.5 87.96L524.6 87.91"   stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tl d4" d="M0 102.53H262.5"            stroke="#FF0033" stroke-width="6.65"/>
+      <path class="ml d4" d="M262.5 102.53L524.6 102.48" stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tr d5" d="M1040 117.04H524.6"         stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d5" d="M524.6 117.04L204.3 117.09" stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tr d6" d="M1040 131.61H524.6"         stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d6" d="M524.6 131.61L204.3 131.66" stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tr d7" d="M1040 146.17H524.6"         stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d7" d="M524.6 146.17L204.3 146.22" stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tr d8" d="M1040 160.73H524.6"         stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d8" d="M524.6 160.73L204.3 160.78" stroke="#FF0033" stroke-width="3.02"/>
+      <path class="tr d9" d="M1040 175.30H524.6"         stroke="#FF0033" stroke-width="6.65"/>
+      <path class="mr d9" d="M524.6 175.30L204.3 175.35" stroke="#FF0033" stroke-width="3.02"/>
+    </g>
+  </svg>
+
+</div><!-- /#canvas -->
+</div><!-- /#full -->
+
+<script>
+function scaleAll() {
+  var c = document.getElementById('canvas');
+  var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  c.style.transform = 'scale(' + s + ')';
+  c.style.left = ((window.innerWidth  - 1280 * s) / 2) + 'px';
+  c.style.top  = ((window.innerHeight - 720  * s) / 2) + 'px';
+}
+scaleAll();
+window.addEventListener('resize', scaleAll);
+</script>
+
+<div class="ticker" id="marquee"><span id="tickertext"></span></div>
+<div id="properties" style="display:none;" data-properties="{&quot;resolution&quot;:&quot;720&quot;,&quot;width&quot;:&quot;1280&quot;,&quot;height&quot;:&quot;720&quot;,&quot;main&quot;:{&quot;enable&quot;:true,&quot;x&quot;:0,&quot;y&quot;:72,&quot;w&quot;:1248,&quot;h&quot;:615},&quot;marquee&quot;:{&quot;enable&quot;:false,&quot;x&quot;:0,&quot;y&quot;:660,&quot;w&quot;:1280,&quot;h&quot;:60}}">&nbsp;</div>
+<div id="clock"></div><div id="qr_code"></div><img id="logo">
+</body></html>
